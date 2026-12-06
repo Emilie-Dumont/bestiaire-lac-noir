@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useCreaturesStore = defineStore('creatures', () => {
@@ -70,6 +70,7 @@ export const useCreaturesStore = defineStore('creatures', () => {
       creature.favori = !creature.favori
     }
   }
+  const favorites = computed(() => creatures.value.filter((c) => c.favori))
 
-  return { creatures, toggleFavorite }
+  return { creatures, favorites, toggleFavorite }
 })
