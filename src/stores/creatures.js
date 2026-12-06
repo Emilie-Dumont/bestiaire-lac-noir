@@ -64,6 +64,12 @@ export const useCreaturesStore = defineStore('creatures', () => {
       favori: false,
     },
   ])
+  function toggleFavorite(id) {
+    const creature = creatures.value.find(c => c.id === id)
+    if (creature) {
+      creature.favori = !creature.favori
+    }
+  }
 
-  return { creatures }
+  return { creatures, toggleFavorite }
 })

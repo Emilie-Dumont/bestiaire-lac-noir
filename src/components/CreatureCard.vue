@@ -1,5 +1,8 @@
 <script setup>
 import { computed } from 'vue'
+import { useCreaturesStore } from '../stores/creatures'
+
+const store = useCreaturesStore()
 
 const props = defineProps({
     creature: { type: Object, required: true },
@@ -41,10 +44,12 @@ const numero = computed(() => String(props.creature.id).padStart(2, '0'))
         </dl>
         <div class="mt-4 flex gap-2">
             <button v-if="creature.favori" type="button"
+            @click="store.toggleFavorite(creature.id)"
                 class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier">
                 ♥ En favori
             </button>
             <button v-else type="button"
+            @click="store.toggleFavorite(creature.id)"
                 class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier">
                 ♡ Ajouter aux favoris
             </button>
