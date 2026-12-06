@@ -21,6 +21,7 @@ const store = useCreaturesStore()
           <p class="text-base text-papier/70">♥ {{ creature.pv }} · ♠ {{ creature.attaque }}</p>
         </div>
         <button type="button" :aria-label="`Retirer ${creature.nom} des favoris`"
+          @click="store.toggleFavorite(creature.id)"
           class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang">
           ✕
         </button>
