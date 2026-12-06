@@ -78,6 +78,17 @@ export const useCreaturesStore = defineStore("creatures", () => {
   const totalAttack = computed(() =>
     favorites.value.reduce((somme, c) => somme + c.attaque, 0),
   );
+  const averageAttack = computed(() =>
+    favoritesCount.value === 0 ? 0 : totalAttack.value / favoritesCount.value,
+  );
 
-  return { creatures, favorites, favoritesCount, totalHp, totalAttack, toggleFavorite };
+  return {
+    averageAttack,
+    creatures,
+    favorites,
+    favoritesCount,
+    totalHp,
+    totalAttack,
+    toggleFavorite,
+  };
 });

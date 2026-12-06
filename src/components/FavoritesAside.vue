@@ -47,7 +47,7 @@ const store = useCreaturesStore()
       </div>
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>ATTAQUE MOYENNE</dt>
-        <dd class="text-ocre">15.0</dd>
+        <dd class="text-ocre">{{ store.averageAttack.toFixed(1) }}</dd>
       </div>
     </dl>
   </aside>
