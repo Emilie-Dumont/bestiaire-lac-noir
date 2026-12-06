@@ -35,15 +35,15 @@ const store = useCreaturesStore()
     <dl class="mt-6 space-y-2 border-t-2 border-papier/20 pt-4">
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>FAVORIS</dt>
-        <dd class="text-ocre">2</dd>
+        <dd class="text-ocre">{{ store.favoritesCount }}</dd>
       </div>
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>PV TOTAUX</dt>
-        <dd class="text-ocre">95</dd>
+        <dd class="text-ocre">{{ store.totalHp }}</dd>
       </div>
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>ATTAQUE TOTALE</dt>
-        <dd class="text-ocre">30</dd>
+        <dd class="text-ocre">{{ store.totalAttack }}</dd>
       </div>
       <div class="flex justify-between font-display text-xl tracking-widest">
         <dt>ATTAQUE MOYENNE</dt>

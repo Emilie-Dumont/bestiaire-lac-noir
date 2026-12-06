@@ -1,7 +1,7 @@
-import { ref, computed } from 'vue'
-import { defineStore } from 'pinia'
+import { ref, computed } from "vue";
+import { defineStore } from "pinia";
 
-export const useCreaturesStore = defineStore('creatures', () => {
+export const useCreaturesStore = defineStore("creatures", () => {
   const creatures = ref([
     {
       id: 1,
@@ -63,14 +63,21 @@ export const useCreaturesStore = defineStore('creatures', () => {
       defense: 10,
       favori: false,
     },
-  ])
+  ]);
   function toggleFavorite(id) {
-    const creature = creatures.value.find(c => c.id === id)
+    const creature = creatures.value.find((c) => c.id === id);
     if (creature) {
-      creature.favori = !creature.favori
+      creature.favori = !creature.favori;
     }
   }
-  const favorites = computed(() => creatures.value.filter((c) => c.favori))
+  const favorites = computed(() => creatures.value.filter((c) => c.favori));
+  const favoritesCount = computed(() => favorites.value.length);
+  const totalHp = computed(() =>
+    favorites.value.reduce((somme, c) => somme + c.pv, 0),
+  );
+  const totalAttack = computed(() =>
+    favorites.value.reduce((somme, c) => somme + c.attaque, 0),
+  );
 
-  return { creatures, favorites, toggleFavorite }
-})
+  return { creatures, favorites, favoritesCount, totalHp, totalAttack, toggleFavorite };
+});
