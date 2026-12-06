@@ -70,6 +70,9 @@ export const useCreaturesStore = defineStore("creatures", () => {
       creature.favori = !creature.favori;
     }
   }
+  function remove(id) {
+    creatures.value = creatures.value.filter((c) => c.id !== id);
+  }
   const favorites = computed(() => creatures.value.filter((c) => c.favori));
   const favoritesCount = computed(() => favorites.value.length);
   const totalHp = computed(() =>
@@ -90,5 +93,6 @@ export const useCreaturesStore = defineStore("creatures", () => {
     totalHp,
     totalAttack,
     toggleFavorite,
+    remove,
   };
 });

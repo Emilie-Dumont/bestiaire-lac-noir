@@ -23,7 +23,8 @@ const numero = computed(() => String(props.creature.id).padStart(2, '0'))
                 </h3>
             </div>
             <span
-                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang">{{ creature.type }}</span>
+                class="rotate-6 border-2 border-sang px-2 py-0.5 font-display text-base uppercase tracking-widest text-sang">{{
+                creature.type }}</span>
         </header>
         <p class="my-3 border-y border-encre/30 py-2 text-base italic">
             « {{ creature.legende }} »
@@ -43,17 +44,15 @@ const numero = computed(() => String(props.creature.id).padStart(2, '0'))
             </div>
         </dl>
         <div class="mt-4 flex gap-2">
-            <button v-if="creature.favori" type="button"
-            @click="store.toggleFavorite(creature.id)"
+            <button v-if="creature.favori" type="button" @click="store.toggleFavorite(creature.id)"
                 class="flex-1 border-2 border-sang bg-sang px-2 py-2 font-display text-lg tracking-widest text-papier">
                 ♥ En favori
             </button>
-            <button v-else type="button"
-            @click="store.toggleFavorite(creature.id)"
+            <button v-else type="button" @click="store.toggleFavorite(creature.id)"
                 class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier">
                 ♡ Ajouter aux favoris
             </button>
-            <button type="button" :aria-label="`Bannir ${creature.nom}`"
+            <button type="button" :aria-label="`Bannir ${creature.nom}`" @click="store.remove(creature.id)"
                 class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang">
                 ✕ Bannir
             </button>
