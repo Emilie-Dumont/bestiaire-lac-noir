@@ -1,3 +1,9 @@
+<script setup>
+import { useCreaturesStore } from './stores/creatures'
+
+const store = useCreaturesStore()
+</script>
+
 <template>
   <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5">
@@ -6,7 +12,7 @@
         <span class="poster-title block font-title text-4xl text-ocre sm:text-5xl">Le Bestiaire du Lac Noir</span>
       </RouterLink>
       <nav class="flex gap-6 font-display text-xl tracking-widest">
-        <RouterLink to="/">Bestiaire</RouterLink>
+        <RouterLink to="/">Bestiaire <span class="text-ocre">♥ {{ store.favoritesCount }}</span></RouterLink>
         <RouterLink to="/invoquer">Invoquer</RouterLink>
       </nav>
     </div>
