@@ -1,4 +1,4 @@
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import { defineStore } from "pinia";
 
 export const useCreaturesStore = defineStore("creatures", () => {
@@ -64,6 +64,24 @@ export const useCreaturesStore = defineStore("creatures", () => {
       favori: false,
     },
   ]);
+  const CLE_STOCKAGE = "bestiaire-lac-noir";
+
+  const sauvegarde = localStorage.getItem(CLE_STOCKAGE);
+  if (sauvegarde) {
+    try {
+      const donnees = JSON.parse(sauvegarde);
+      if (Array.isArray(donnees)) creatures.value = donnees;
+    } catch {
+      // sauvegarde illisible : on garde les 6 monstres de départ
+    }
+  }
+
+  watch(
+    creatures,
+    (valeur) => localStorage.setItem(CLE_STOCKAGE, JSON.stringify(valeur)),
+    { deep: true },
+  );
+
   function toggleFavorite(id) {
     const creature = creatures.value.find((c) => c.id === id);
     if (creature) {
@@ -75,11 +93,11 @@ export const useCreaturesStore = defineStore("creatures", () => {
   }
 
   function add(data) {
-  const nextId = creatures.value.length
-    ? Math.max(...creatures.value.map((c) => c.id)) + 1
-    : 1
-  creatures.value.push({ id: nextId, ...data, favori: false })
-}
+    const nextId = creatures.value.length
+      ? Math.max(...creatures.value.map((c) => c.id)) + 1
+      : 1;
+    creatures.value.push({ id: nextId, ...data, favori: false });
+  }
 
   const favorites = computed(() => creatures.value.filter((c) => c.favori));
   const favoritesCount = computed(() => favorites.value.length);
