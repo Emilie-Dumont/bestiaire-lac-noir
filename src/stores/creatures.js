@@ -73,6 +73,14 @@ export const useCreaturesStore = defineStore("creatures", () => {
   function remove(id) {
     creatures.value = creatures.value.filter((c) => c.id !== id);
   }
+
+  function add(data) {
+  const nextId = creatures.value.length
+    ? Math.max(...creatures.value.map((c) => c.id)) + 1
+    : 1
+  creatures.value.push({ id: nextId, ...data, favori: false })
+}
+
   const favorites = computed(() => creatures.value.filter((c) => c.favori));
   const favoritesCount = computed(() => favorites.value.length);
   const totalHp = computed(() =>
@@ -86,6 +94,7 @@ export const useCreaturesStore = defineStore("creatures", () => {
   );
 
   return {
+    add,
     averageAttack,
     creatures,
     favorites,

@@ -1,5 +1,10 @@
 <script setup>
 import { reactive } from 'vue'
+import { useRouter } from 'vue-router'
+import { useCreaturesStore } from '../stores/creatures'
+
+const store = useCreaturesStore()
+const router = useRouter()
 
 const form = reactive({
   nom: '',
@@ -11,7 +16,15 @@ const form = reactive({
 })
 
 function soumettre() {
-  console.log(form)
+  store.add({
+    nom: form.nom,
+    type: form.type,
+    pv: form.pv,
+    attaque: form.attaque,
+    defense: form.defense,
+    legende: form.legende,
+  })
+  router.push('/')
 }
 </script>
 
