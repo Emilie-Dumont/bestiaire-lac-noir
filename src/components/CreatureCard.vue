@@ -9,6 +9,11 @@ const props = defineProps({
 })
 
 const numero = computed(() => String(props.creature.id).padStart(2, '0'))
+function bannir() {
+  if (window.confirm(`Bannir ${props.creature.nom} du bestiaire ?`)) {
+    store.remove(props.creature.id)
+  }
+}
 </script>
 <template>
     <article
@@ -52,7 +57,7 @@ const numero = computed(() => String(props.creature.id).padStart(2, '0'))
                 class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest text-sang hover:bg-sang hover:text-papier">
                 ♡ Ajouter aux favoris
             </button>
-            <button type="button" :aria-label="`Bannir ${creature.nom}`" @click="store.remove(creature.id)"
+            <button type="button" :aria-label="`Bannir ${creature.nom}`" @click="bannir"
                 class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang">
                 ✕ Bannir
             </button>
