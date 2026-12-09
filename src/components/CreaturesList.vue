@@ -8,11 +8,22 @@ const store = useCreaturesStore()
 const types = ['Tous', 'Lac', 'Marais', 'Spectre', 'Bête', 'Savant']
 const typeChoisi = ref('Tous')
 
-const creaturesAffichees = computed(() =>
+const tris = ['Ordre d\'invocation', 'Attaque', 'PV', 'Nom']
+const triChoisi = ref('Ordre d\'invocation')
+
+const creaturesFiltrees = computed(() =>
   typeChoisi.value === 'Tous'
     ? store.creatures
     : store.creatures.filter((c) => c.type === typeChoisi.value)
 )
+
+const creaturesAffichees = computed(() => {
+  const liste = [...creaturesFiltrees.value]
+  if (triChoisi.value === 'Attaque') liste.sort((a, b) => b.attaque - a.attaque)
+  else if (triChoisi.value === 'PV') liste.sort((a, b) => b.pv - a.pv)
+  else if (triChoisi.value === 'Nom') liste.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+  return liste
+})
 </script>
 
 <template>
@@ -24,12 +35,21 @@ const creaturesAffichees = computed(() =>
       </p>
     </div>
 
-    <div class="mb-6 flex items-center gap-3">
-      <label for="filtre-type" class="font-display text-xl tracking-widest text-papier/70">Filtrer par type</label>
-      <select id="filtre-type" v-model="typeChoisi"
-        class="border-2 border-papier/50 bg-abysse px-2 py-1 font-display text-lg tracking-widest text-papier focus:border-ocre focus:outline-none">
-        <option v-for="type in types" :key="type">{{ type }}</option>
-      </select>
+    <div class="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div class="flex items-center gap-3">
+        <label for="filtre-type" class="font-display text-xl tracking-widest text-papier/70">Filtrer par type</label>
+        <select id="filtre-type" v-model="typeChoisi"
+          class="border-2 border-papier/50 bg-abysse px-2 py-1 font-display text-lg tracking-widest text-papier focus:border-ocre focus:outline-none">
+          <option v-for="type in types" :key="type">{{ type }}</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-3">
+        <label for="tri" class="font-display text-xl tracking-widest text-papier/70">Trier par</label>
+        <select id="tri" v-model="triChoisi"
+          class="border-2 border-papier/50 bg-abysse px-2 py-1 font-display text-lg tracking-widest text-papier focus:border-ocre focus:outline-none">
+          <option v-for="tri in tris" :key="tri">{{ tri }}</option>
+        </select>
+      </div>
     </div>
 
     <div class="grid gap-8 sm:grid-cols-2">
