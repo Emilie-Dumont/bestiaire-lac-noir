@@ -4,12 +4,10 @@ import FavoritesAside from '../components/FavoritesAside.vue'
 </script>
 
 <template>
-    <section id="bestiaire" class="grid gap-10 lg:grid-cols-3">
-       <CreaturesList />
+  <section id="bestiaire" class="grid gap-10 lg:grid-cols-3">
+    <CreaturesList />
 
-        <!-- Résumé des favoris -->
-        <FavoritesAside />
-    </section>
+    <!-- Résumé des favoris -->
+    <FavoritesAside />
+  </section>
 </template>
-
-

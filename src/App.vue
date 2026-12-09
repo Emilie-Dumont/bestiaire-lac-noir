@@ -8,11 +8,17 @@ const store = useCreaturesStore()
   <header class="border-b-4 border-double border-papier/50 bg-abysse/70">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5">
       <RouterLink to="/" class="block">
-        <span class="block font-display text-sm tracking-[0.4em] text-algue">UNE SÉANCE DE MINUIT</span>
-        <span class="poster-title block font-title text-4xl text-ocre sm:text-5xl">Le Bestiaire du Lac Noir</span>
+        <span class="block font-display text-sm tracking-[0.4em] text-algue"
+          >UNE SÉANCE DE MINUIT</span
+        >
+        <span class="poster-title block font-title text-4xl text-ocre sm:text-5xl"
+          >Le Bestiaire du Lac Noir</span
+        >
       </RouterLink>
       <nav class="flex gap-6 font-display text-xl tracking-widest">
-        <RouterLink to="/">Bestiaire <span class="text-ocre">♥ {{ store.favoritesCount }}</span></RouterLink>
+        <RouterLink to="/"
+          >Bestiaire <span class="text-ocre">♥ {{ store.favoritesCount }}</span></RouterLink
+        >
         <RouterLink to="/invoquer">Invoquer</RouterLink>
       </nav>
     </div>
@@ -30,7 +36,9 @@ const store = useCreaturesStore()
 <style>
 .page-enter-active,
 .page-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .page-enter-from,

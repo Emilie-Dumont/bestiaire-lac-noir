@@ -1,9 +1,9 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --font-title: "Creepster", cursive;
-  --font-display: "Bebas Neue", sans-serif;
-  --font-type: "Special Elite", monospace;
+  --font-title: 'Creepster', cursive;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-type: 'Special Elite', monospace;
 
   --color-abysse: #050b0a;
   --color-lac: #0d1f1c;
@@ -16,12 +16,7 @@
 }
 
 body {
-  background: radial-gradient(
-    ellipse at 50% -10%,
-    #1f4a42 0%,
-    #0d1f1c 45%,
-    #050b0a 100%
-  );
+  background: radial-gradient(ellipse at 50% -10%, #1f4a42 0%, #0d1f1c 45%, #050b0a 100%);
   background-attachment: fixed;
 }
 
@@ -31,7 +26,7 @@ body {
 
 /* Grain de pellicule */
 body::before {
-  content: "";
+  content: '';
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -43,19 +38,16 @@ body::before {
 
 /* Vignettage de l'écran de cinéma */
 body::after {
-  content: "";
+  content: '';
   position: fixed;
   inset: 0;
   z-index: 51;
   pointer-events: none;
-  background: radial-gradient(ellipse at center,
-      transparent 55%,
-      rgba(0, 0, 0, 0.65) 100%);
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @keyframes flicker {
-
     0%,
     100% {
       opacity: 0.22;
@@ -80,9 +72,7 @@ body::after {
 /* Bords de pellicule */
 .film {
   background-color: #14120f;
-  background-image: radial-gradient(circle,
-      rgba(232, 220, 184, 0.75) 4px,
-      transparent 5px);
+  background-image: radial-gradient(circle, rgba(232, 220, 184, 0.75) 4px, transparent 5px);
   background-size: 20px 24px;
   background-position: center;
 }
