@@ -2,10 +2,11 @@
 import { ref, computed } from 'vue'
 import { useCreaturesStore } from '../stores/creatures'
 import CreatureCard from './CreatureCard.vue'
+import { TYPES } from '../data/types'
 
 const store = useCreaturesStore()
 
-const types = ['Tous', 'Lac', 'Marais', 'Spectre', 'Bête', 'Savant']
+const types = ['Tous', ...TYPES]
 const typeChoisi = ref('Tous')
 
 const tris = ['Ordre d\'invocation', 'Attaque', 'PV', 'Nom']

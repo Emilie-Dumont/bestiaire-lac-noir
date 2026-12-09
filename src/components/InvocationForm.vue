@@ -2,6 +2,7 @@
 import { reactive, ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCreaturesStore } from '../stores/creatures'
+import { TYPES } from '../data/types'
 
 const store = useCreaturesStore()
 const router = useRouter()
@@ -64,11 +65,7 @@ function soumettre() {
             <label for="type" class="block font-display text-xl tracking-widest">Type</label>
             <select id="type" v-model="form.type"
                 class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none">
-                <option>Lac</option>
-                <option>Marais</option>
-                <option>Spectre</option>
-                <option>Bête</option>
-                <option>Savant</option>
+                <option v-for="type in TYPES" :key="type">{{ type }}</option>
             </select>
         </div>
 
