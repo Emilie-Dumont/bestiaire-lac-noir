@@ -1,5 +1,6 @@
 <script setup>
 import { useCreaturesStore } from '../stores/creatures'
+// Aucune logique propre : tout vient du store (favoris et totaux déjà calculés)
 const store = useCreaturesStore()
 </script>
 
@@ -11,7 +12,7 @@ const store = useCreaturesStore()
     <p class="font-display text-sm tracking-[0.4em] text-algue">SÉANCE DE MINUIT</p>
     <h2 class="font-title text-3xl text-ocre">Mes favoris</h2>
     <hr class="my-4 border-papier/20" />
-
+    <!-- Liste des favoris si au moins un, sinon message encourageant (v-else plus bas) -->
     <ul v-if="store.favorites.length > 0" class="space-y-3">
       <li
         v-for="creature in store.favorites"
@@ -22,6 +23,7 @@ const store = useCreaturesStore()
           <p class="font-display text-xl leading-5 text-ocre">{{ creature.nom }}</p>
           <p class="text-base text-papier/70">♥ {{ creature.pv }} · ♠ {{ creature.attaque }}</p>
         </div>
+        <!-- La créature est déjà favorite : toggleFavorite la retire -->
         <button
           type="button"
           :aria-label="`Retirer ${creature.nom} des favoris`"

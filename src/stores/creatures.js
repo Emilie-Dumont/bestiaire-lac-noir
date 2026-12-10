@@ -1,6 +1,7 @@
 import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { TYPES } from '../data/types'
+// Le favori est un booléen dans chaque créature : pas de liste de favoris séparée.
 
 export const useCreaturesStore = defineStore('creatures', () => {
   const creatures = ref([
@@ -65,7 +66,12 @@ export const useCreaturesStore = defineStore('creatures', () => {
       favori: false,
     },
   ])
+
+  // PERSISTANCE : nom de la clé sous laquelle on range les données dans le navigateur
   const CLE_STOCKAGE = 'bestiaire-lac-noir'
+
+  // Vérifie qu'une créature lue dans le localStorage a la bonne forme.
+  // Protège l'application si les données sauvegardées sont abîmées.
 
   function estCreatureValide(c) {
     return (
@@ -81,7 +87,7 @@ export const useCreaturesStore = defineStore('creatures', () => {
       typeof c.favori === 'boolean'
     )
   }
-
+  // Au démarrage : on relit la sauvegarde (le localStorage ne contient que du texte)
   const sauvegarde = localStorage.getItem(CLE_STOCKAGE)
   if (sauvegarde) {
     try {
@@ -91,7 +97,9 @@ export const useCreaturesStore = defineStore('creatures', () => {
       // sauvegarde illisible : on garde les 6 monstres de départ
     }
   }
-
+  // À chaque changement de la liste, on la réécrit en texte (JSON.stringify).
+  // deep: true est indispensable : toggleFavorite modifie une propriété DANS un objet,
+  // et sans deep, watch ne verrait pas ce changement.
   watch(creatures, (valeur) => localStorage.setItem(CLE_STOCKAGE, JSON.stringify(valeur)), {
     deep: true,
   })
@@ -105,7 +113,8 @@ export const useCreaturesStore = defineStore('creatures', () => {
   function remove(id) {
     creatures.value = creatures.value.filter((c) => c.id !== id)
   }
-
+  // Invoquer : id = plus grand id existant + 1 (ou 1 si la liste est vide).
+  // Un nouveau monstre n'est jamais favori.
   function add(data) {
     const nextId = creatures.value.length ? Math.max(...creatures.value.map((c) => c.id)) + 1 : 1
     creatures.value.push({ id: nextId, ...data, favori: false })

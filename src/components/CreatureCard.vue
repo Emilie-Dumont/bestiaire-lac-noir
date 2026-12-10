@@ -3,12 +3,14 @@ import { computed } from 'vue'
 import { useCreaturesStore } from '../stores/creatures'
 
 const store = useCreaturesStore()
-
+// Prop : la créature reçue du parent. La carte ne la modifie jamais directement,
+// elle passe par les actions du store.
 const props = defineProps({
   creature: { type: Object, required: true },
 })
-
+// 7 devient "07" : padStart complète à gauche avec des zéros
 const numero = computed(() => String(props.creature.id).padStart(2, '0'))
+// confirm() renvoie true (OK) ou false (Annuler) : on ne bannit que si l'utilisateur confirme
 function bannir() {
   if (window.confirm(`Bannir ${props.creature.nom} du bestiaire ?`)) {
     store.remove(props.creature.id)
@@ -31,6 +33,7 @@ function bannir() {
         >{{ creature.type }}</span
       >
     </header>
+    <!-- trim() : une légende vide ou faite d'espaces n'affiche pas de guillemets vides -->
     <p v-if="creature.legende.trim()" class="my-3 border-y border-encre/30 py-2 text-base italic">
       « {{ creature.legende }} »
     </p>
@@ -49,6 +52,8 @@ function bannir() {
       </div>
     </dl>
     <div class="mt-4 flex gap-2">
+      <!-- Deux boutons selon l'état : l'état favori est visible sur la carte.
+           Les deux appellent la même action, qui inverse le favori. -->
       <button
         v-if="creature.favori"
         type="button"
@@ -65,6 +70,7 @@ function bannir() {
       >
         ♡ Ajouter aux favoris
       </button>
+      <!-- aria-label : nom lisible pour les lecteurs d'écran -->
       <button
         type="button"
         :aria-label="`Bannir ${creature.nom}`"

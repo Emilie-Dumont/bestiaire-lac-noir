@@ -6,6 +6,9 @@ import { TYPES } from '../data/types'
 
 const store = useCreaturesStore()
 const router = useRouter()
+// reactive : un objet qui regroupe tous les champs du formulaire (liés par v-model)
+// ref : un booléen qui indique si l'utilisateur a tenté de soumettre le formulaire
+// computed : un objet qui contient les messages d'erreur pour chaque champ
 
 const form = reactive({
   nom: '',
@@ -15,27 +18,30 @@ const form = reactive({
   defense: '',
   legende: '',
 })
-
+// Les erreurs n'apparaissent qu'après une première tentative d'envoi
 const tentative = ref(false)
-
+// computed : les erreurs se recalculent à chaque frappe. Un champ valide n'a pas de clé.
 const erreurs = computed(() => {
   const e = {}
   const nom = form.nom.trim()
   if (nom.length === 0) e.nom = 'Le nom est obligatoire.'
   else if (nom.length < 2 || nom.length > 30) e.nom = 'Le nom doit contenir de 2 à 30 caractères.'
+  // Number.isInteger : refuse le champ vide (v-model.number donne '') et les décimales
   if (!Number.isInteger(form.pv) || form.pv < 1 || form.pv > 200) e.pv = 'Entre 1 et 200.'
   if (!Number.isInteger(form.attaque) || form.attaque < 0 || form.attaque > 50)
     e.attaque = 'Entre 0 et 50.'
   if (!Number.isInteger(form.defense) || form.defense < 0 || form.defense > 50)
     e.defense = 'Entre 0 et 50.'
+  // La légende est facultative : seule la longueur maximum est contrôlée
   if (form.legende.length > 80) e.legende = '80 caractères maximum.'
   return e
 })
-
+// Formulaire valide = aucune clé dans l'objet d'erreurs
 const estValide = computed(() => Object.keys(erreurs.value).length === 0)
 
 function soumettre() {
   tentative.value = true
+  // Formulaire invalide : on s'arrête, la créature n'est pas créée
   if (!estValide.value) return
   store.add({
     nom: form.nom.trim(),
@@ -45,11 +51,13 @@ function soumettre() {
     defense: form.defense,
     legende: form.legende,
   })
+  // Retour automatique à l'écran 1
   router.push('/')
 }
 </script>
 
 <template>
+  <!-- @submit.prevent : empêche le rechargement de la page et appelle soumettre -->
   <form
     @submit.prevent="soumettre"
     class="paper relative space-y-6 border-[6px] border-double border-encre p-7 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)]"
@@ -58,7 +66,8 @@ function soumettre() {
       class="absolute -top-5 right-4 rotate-6 border-4 border-sang bg-papier px-3 py-1 font-display text-xl tracking-widest text-sang"
       >DOSSIER CONFIDENTIEL</span
     >
-
+    <!-- Chaque champ suit le même schéma : label (for = id de l'input), input lié
+         par v-model, et un message d'erreur affiché juste en dessous si besoin -->
     <div>
       <label for="nom" class="block font-display text-xl tracking-widest">Nom</label>
       <input
@@ -73,6 +82,7 @@ function soumettre() {
 
     <div>
       <label for="type" class="block font-display text-xl tracking-widest">Type</label>
+      <!-- Les options viennent de TYPES : une seule liste pour toute l'application -->
       <select
         id="type"
         v-model="form.type"
@@ -85,6 +95,7 @@ function soumettre() {
     <div class="grid grid-cols-3 gap-4">
       <div>
         <label for="pv" class="block font-display text-xl tracking-widest">♥ PV</label>
+        <!-- v-model.number : convertit le texte saisi en nombre -->
         <input
           id="pv"
           v-model.number="form.pv"

@@ -1,5 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-
+// Chaque vue est chargée à la demande (lazy loading) : () => import(...)
 const routes = [
   {
     path: '/',
@@ -17,6 +17,7 @@ const routes = [
     component: () => import('../views/NotFoundView.vue'),
   },
 ]
+// Mode hash (adresses avec #) : fonctionne sur un hébergement statique, même au rechargement
 
 export default createRouter({
   history: createWebHashHistory(),
