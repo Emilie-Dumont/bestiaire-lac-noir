@@ -16,10 +16,12 @@ const store = useCreaturesStore()
         >
       </RouterLink>
       <nav class="flex gap-6 font-display text-xl tracking-widest">
-        <RouterLink to="/"
+        <RouterLink to="/" exact-active-class="text-ocre underline underline-offset-8"
           >Bestiaire <span class="text-ocre">♥ {{ store.favoritesCount }}</span></RouterLink
         >
-        <RouterLink to="/invoquer">Invoquer</RouterLink>
+        <RouterLink to="/invoquer" exact-active-class="text-ocre underline underline-offset-8"
+          >Invoquer</RouterLink
+        >
       </nav>
     </div>
   </header>
