@@ -1,5 +1,5 @@
 <template>
-  <!-- Écran 2 : titre + formulaire (toute la logique est dans InvocationForm) -->
+  <!-- Affichée par la route attrape-tout quand l'adresse n'existe pas -->
   <section class="mx-auto max-w-xl text-center">
     <h1 class="poster-title font-title text-5xl text-ocre">Page introuvable</h1>
     <p class="mt-6 font-display text-2xl tracking-widest text-papier/80">
