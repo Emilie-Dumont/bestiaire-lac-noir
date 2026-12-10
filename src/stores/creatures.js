@@ -1,5 +1,6 @@
 import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
+import { TYPES } from '../data/types'
 
 export const useCreaturesStore = defineStore('creatures', () => {
   const creatures = ref([
@@ -66,11 +67,26 @@ export const useCreaturesStore = defineStore('creatures', () => {
   ])
   const CLE_STOCKAGE = 'bestiaire-lac-noir'
 
+  function estCreatureValide(c) {
+    return (
+      c !== null &&
+      typeof c === 'object' &&
+      Number.isInteger(c.id) &&
+      typeof c.nom === 'string' &&
+      TYPES.includes(c.type) &&
+      typeof c.legende === 'string' &&
+      Number.isInteger(c.pv) &&
+      Number.isInteger(c.attaque) &&
+      Number.isInteger(c.defense) &&
+      typeof c.favori === 'boolean'
+    )
+  }
+
   const sauvegarde = localStorage.getItem(CLE_STOCKAGE)
   if (sauvegarde) {
     try {
       const donnees = JSON.parse(sauvegarde)
-      if (Array.isArray(donnees)) creatures.value = donnees
+      if (Array.isArray(donnees)) creatures.value = donnees.filter(estCreatureValide)
     } catch {
       // sauvegarde illisible : on garde les 6 monstres de départ
     }
