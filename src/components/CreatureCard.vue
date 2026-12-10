@@ -31,8 +31,10 @@ function bannir() {
         >{{ creature.type }}</span
       >
     </header>
-    <p class="my-3 border-y border-encre/30 py-2 text-base italic">« {{ creature.legende }} »</p>
-    <dl class="grid grid-cols-3 gap-2 text-center">
+    <p v-if="creature.legende.trim()" class="my-3 border-y border-encre/30 py-2 text-base italic">
+      « {{ creature.legende }} »
+    </p>
+    <dl class="mt-3 grid grid-cols-3 gap-2 text-center">
       <div class="border-2 border-encre p-1">
         <dt class="font-display text-sm tracking-widest">♥ PV</dt>
         <dd class="font-display text-3xl leading-none">{{ creature.pv }}</dd>
